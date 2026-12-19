@@ -5,9 +5,14 @@
 }
 
 body {
-  background-color: #151515;
-  color: #eaeaea;
-  font-family: Monaco, "Bitstream Vera Sans Mono", "Lucida Console", Terminal, monospace;
+  background-color: #07070f;
+  /* Subtle cyberpunk neon grid background */
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 127, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: #e0f7fa;
+  font-family: 'Courier New', Monaco, "Lucida Console", monospace;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -15,31 +20,41 @@ body {
 }
 
 .container {
-  background: #1e1e1e;
-  border: 1px dashed #b5e853;
-  padding: 30px;
+  background: rgba(13, 14, 28, 0.92);
+  border: 2px solid #00f3ff;
+  box-shadow: 
+    0 0 20px rgba(0, 243, 255, 0.25),
+    inset 0 0 15px rgba(255, 0, 127, 0.15);
+  /* Angled futuristic bottom-right corner */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  padding: 32px;
   width: 90%;
-  max-width: 450px;
+  max-width: 460px;
   text-align: center;
 }
 
 h1 {
-  color: #b5e853;
+  color: #00f3ff;
   font-size: 1.5rem;
-  margin-bottom: 5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(0, 243, 255, 0.7), 2px 0 #ff007f;
+  margin-bottom: 6px;
 }
 
 .subtitle {
-  color: #777;
+  color: #ff007f;
   font-size: 0.85rem;
-  margin-bottom: 25px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 26px;
 }
 
 .controls {
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .input-group {
@@ -49,58 +64,79 @@ h1 {
 
 label {
   display: block;
-  color: #b5e853;
-  font-size: 0.9rem;
-  margin-bottom: 5px;
+  color: #00f3ff;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
 }
 
 input {
   width: 100%;
-  padding: 10px;
-  background: #151515;
-  border: 1px solid #444;
-  color: #eaeaea;
+  padding: 10px 12px;
+  background: #090a14;
+  border: 1px solid #2b2d52;
+  border-left: 3px solid #ff007f;
+  color: #ffffff;
   font-family: inherit;
   font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus {
   outline: none;
-  border-color: #b5e853;
+  border-color: #00f3ff;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.35);
 }
 
 button {
   width: 100%;
-  padding: 12px;
-  background: #b5e853;
-  color: #151515;
-  border: none;
+  padding: 14px;
+  background: linear-gradient(90deg, #ff007f 0%, #7928ca 100%);
+  color: #ffffff;
+  border: 1px solid #ff4da6;
   font-family: inherit;
   font-size: 1rem;
   font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   cursor: pointer;
   margin-bottom: 25px;
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.45);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
 }
 
 button:hover {
-  background: #9ed13b;
+  filter: brightness(1.15);
+  box-shadow: 0 0 22px rgba(0, 243, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(1px);
 }
 
 .output-box {
-  background: #151515;
-  border: 1px solid #333;
+  background: #080912;
+  border: 1px solid #232542;
+  border-top: 2px solid #00f3ff;
   padding: 20px;
+  box-shadow: inset 0 0 12px rgba(0, 243, 255, 0.1);
 }
 
 .label {
   display: block;
-  color: #888;
-  font-size: 0.85rem;
-  margin-bottom: 5px;
+  color: #8a94b8;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
 }
 
 #result {
-  color: #b5e853;
-  font-size: 2.5rem;
+  color: #fcee09; /* Cyberpunk yellow highlight */
+  font-size: 2.75rem;
   font-weight: bold;
+  text-shadow: 0 0 12px rgba(252, 238, 9, 0.75), 0 0 25px rgba(255, 0, 127, 0.5);
 }
