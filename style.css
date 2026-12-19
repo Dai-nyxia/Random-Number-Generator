@@ -5,10 +5,13 @@
 }
 
 body {
-  /* Deep Piltover midnight & Hextech energy vignette */
-  background: radial-gradient(circle at 50% 25%, #162436 0%, #0b111a 60%, #05080d 100%);
-  color: #f3e9d2;
-  font-family: "Cinzel", "Georgia", "Times New Roman", serif;
+  /* Dark Zaun Undercity smog with Shimmer pink & toxic green glow */
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 30, 138, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(158, 255, 0, 0.12) 0%, transparent 45%),
+    #0a0710;
+  color: #f8f0ff;
+  font-family: "Trebuchet MS", "Impact", "Arial Black", sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -17,61 +20,57 @@ body {
 
 .container {
   position: relative;
-  /* Dark Art Deco obsidian panel with gilded Piltover brass framing */
-  background: linear-gradient(180deg, rgba(19, 27, 39, 0.96) 0%, rgba(11, 16, 24, 0.98) 100%);
-  border: 2px solid #c89b3c;
-  outline: 1px solid rgba(200, 155, 60, 0.35);
-  outline-offset: -7px;
-  padding: 38px 34px;
-  width: 90%;
-  max-width: 470px;
-  text-align: center;
+  background: rgba(18, 12, 28, 0.94);
+  /* Rough double-border graffiti frame */
+  border: 2.5px solid #ff1e8a;
   box-shadow: 
-    0 20px 55px rgba(0, 0, 0, 0.85),
-    0 0 28px rgba(56, 232, 255, 0.14);
+    -6px 6px 0px #00d4ff,
+    0 0 28px rgba(255, 30, 138, 0.35);
+  padding: 34px 30px;
+  width: 90%;
+  max-width: 465px;
+  text-align: center;
+  transform: rotate(-0.6deg); /* Slight chaotic Jinx tilt */
 }
 
-/* Art Deco diamond corner ornaments */
-.container::before,
-.container::after {
-  content: "❖";
-  position: absolute;
-  color: #c89b3c;
-  font-size: 0.9rem;
-  background: #0e141e;
-  padding: 0 6px;
-}
-
+/* Jinx graffiti "X" tag in top-right corner */
 .container::before {
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.container::after {
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
+  content: "✖ ✖ ✖";
+  position: absolute;
+  top: -13px;
+  right: 16px;
+  background: #0a0710;
+  color: #00d4ff;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding: 0 8px;
+  text-shadow: 0 0 8px #00d4ff;
 }
 
 h1 {
-  color: #f0e6d2;
-  font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: 2.5px;
+  color: #ff1e8a;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  text-shadow: 0 2px 10px rgba(200, 155, 60, 0.4);
+  /* Chromatic neon spray-paint offset */
+  text-shadow: 
+    -2px 2px 0px #00d4ff,
+    0 0 14px rgba(255, 30, 138, 0.85);
   margin-bottom: 6px;
+  transform: rotate(0.8deg);
 }
 
 .subtitle {
-  color: #c89b3c;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
+  color: #9eff00; /* Zaun chem-green accent */
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  padding-bottom: 18px;
   margin-bottom: 24px;
-  border-bottom: 1px solid rgba(200, 155, 60, 0.3);
+  text-shadow: 0 0 8px rgba(158, 255, 0, 0.5);
 }
 
 .controls {
@@ -88,8 +87,8 @@ h1 {
 
 label {
   display: block;
-  color: #c89b3c;
-  font-size: 0.8rem;
+  color: #00d4ff;
+  font-size: 0.85rem;
   font-weight: bold;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -99,75 +98,78 @@ label {
 input {
   width: 100%;
   padding: 11px 12px;
-  background: #080c12;
-  border: 1px solid #785a28;
-  color: #f0e6d2;
+  background: #0d0816;
+  border: 2px dashed #6b2158;
+  color: #ffffff;
   font-family: "Courier New", monospace;
   font-size: 1.05rem;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  font-weight: bold;
+  transition: all 0.2s ease;
 }
 
 input:focus {
   outline: none;
-  border-color: #38e8ff; /* Hextech crystal glow on focus */
-  box-shadow: 0 0 12px rgba(56, 232, 255, 0.35);
+  border: 2px solid #ff1e8a;
+  box-shadow: 0 0 14px rgba(255, 30, 138, 0.55);
 }
 
 button {
   width: 100%;
   padding: 14px;
-  /* Hextech crystal core + gilded brass border */
-  background: linear-gradient(180deg, #173a4a 0%, #0d2330 100%);
-  color: #8cf3ff;
-  border: 1.5px solid #c89b3c;
+  background: linear-gradient(90deg, #ff1e8a 0%, #c80064 100%);
+  color: #ffffff;
+  border: 2px solid #9eff00;
   font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: bold;
-  letter-spacing: 2.5px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 2px;
   text-transform: uppercase;
   cursor: pointer;
   margin-bottom: 26px;
-  box-shadow: 0 0 15px rgba(56, 232, 255, 0.25);
-  transition: all 0.2s ease;
+  box-shadow: 4px 4px 0px #9eff00, 0 0 18px rgba(255, 30, 138, 0.6);
+  transform: rotate(0.5deg);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
 }
 
 button:hover {
-  background: linear-gradient(180deg, #1f546b 0%, #123447 100%);
-  color: #ffffff;
-  border-color: #38e8ff;
-  box-shadow: 0 0 22px rgba(56, 232, 255, 0.6);
+  filter: brightness(1.15);
+  transform: rotate(-0.5deg) scale(1.02);
+  box-shadow: -4px 4px 0px #00d4ff, 0 0 24px rgba(255, 30, 138, 0.85);
 }
 
 button:active {
-  transform: scale(0.99);
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 10px #ff1e8a;
 }
 
 .output-box {
-  background: radial-gradient(circle at center, rgba(56, 232, 255, 0.08) 0%, #070b10 80%);
-  border: 1px solid #785a28;
-  outline: 1px solid rgba(56, 232, 255, 0.2);
-  outline-offset: -4px;
+  background: #0b0712;
+  border: 2px dashed #00d4ff;
   padding: 20px;
+  position: relative;
 }
 
 .label {
   display: block;
-  color: #a09b8c;
-  font-size: 0.78rem;
-  letter-spacing: 2.5px;
+  color: #d48fb8;
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 6px;
 }
 
 #result {
-  color: #38e8ff; /* Radiant Hextech arcane energy */
-  font-family: "Georgia", serif;
-  font-size: 2.85rem;
-  font-weight: bold;
+  color: #ff1e8a; /* Shimmer-infused neon magenta */
+  font-size: 3rem;
+  font-weight: 900;
   letter-spacing: 2px;
   text-shadow: 
-    0 0 10px rgba(56, 232, 255, 0.85),
-    0 0 24px rgba(0, 168, 232, 0.55);
+    -2px 2px 0px #9eff00,
+    0 0 16px rgba(255, 30, 138, 0.9),
+    0 0 32px rgba(255, 30, 138, 0.6);
 }
+
 
 
